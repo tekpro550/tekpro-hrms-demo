@@ -1,0 +1,46 @@
+Demo HRMS Licence (internal use only, no commercial use)
+Provided by Tekkonnectpro IT Services (brand: Tekpro)
+
+Copyright (c) 2026 Tekkonnectpro IT Services. All rights reserved.
+"Tekpro" is the brand name of Tekkonnectpro IT Services.
+
+This software and its sample data (the "Software") are provided free of charge
+for INTERNAL USE ONLY, on the terms below.
+
+1. Permitted (free)
+   You may download, run, evaluate and modify the Software for the internal
+   purposes of your own organisation, for example to try it, to learn from it,
+   or to run it for your own staff.
+
+2. Not permitted without a written commercial licence from Tekkonnectpro IT Services
+   a. Any commercial use. This includes selling, licensing, renting or
+      sub-licensing the Software or any copy or modification of it.
+   b. Offering the Software, or a service built on or derived from it, to anyone
+      outside your own organisation (hosting it for customers, clients or other
+      companies, software as a service, managed service, consulting deliverables
+      or white label use).
+   c. Distributing or publishing the Software or a modified version of it,
+      except to people inside your own organisation.
+   d. Removing or changing this licence, the copyright notice or the brand
+      name "Tekpro". No right to use the name or brand "Tekpro" is granted.
+
+3. Sample data
+   Every person, number and document in the sample data is fictional. Do not
+   put real personal or payroll data into this demo copy.
+
+4. Ownership
+   Tekkonnectpro IT Services keeps all rights in the Software. No licence is
+   granted except as stated here. Third party components in node_modules keep
+   their own licences.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NON INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+6. Ending
+   This licence ends automatically if you break any of its terms. Then you
+   must stop using the Software and delete all copies.
+
+For a commercial licence, contact Tekkonnectpro IT Services.

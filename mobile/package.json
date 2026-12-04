@@ -1,0 +1,22 @@
+{
+  "name": "demo-hrms-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android and iOS apps for Demo HRMS, built with Capacitor around the web app in ../web",
+  "scripts": {
+    "web": "npm --prefix .. run build",
+    "sync": "npm run web && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "ios": "npm run sync && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.demo.hrms",
+  "appName": "Demo HRMS",
+  "webDir": "../web/dist",
+  "server": { "androidScheme": "https", "iosScheme": "capacitor", "hostname": "localhost" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

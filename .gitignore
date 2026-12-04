@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+web/dist/
+android-shell/build/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.gradle/
+mobile/android/app/src/main/assets/public/
+mobile/ios/App/App/public/
+mobile/ios/App/build/
+mobile/ios/DerivedData/
+*.apk
+*.aab
+*.ipa
+
+# Signing keys and secrets (build.sh makes a fresh debug key when missing)
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# Server database and runtime files
+server/data/
+*.sqlite
+*.sqlite-*
+*.db
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.log

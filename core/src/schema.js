@@ -1,0 +1,40 @@
+// Table definitions shared by every storage adapter. Column types: text, int, real, bool, json.
+export const SCHEMA = {
+  company: { name: 'text', legal_name: 'text', address: 'text', city: 'text', state: 'text', pincode: 'text', phone: 'text', email: 'text', website: 'text', pan: 'text', tan: 'text', gstin: 'text', timezone: 'text', signatory_name: 'text', signatory_title: 'text', policy: 'json', payroll: 'json' },
+  departments: { name: 'text', head_id: 'text' },
+  designations: { name: 'text', level: 'int' },
+  locations: { name: 'text', address: 'text', lat: 'real', lng: 'real', radius_m: 'int' },
+  users: { email: 'text', password_hash: 'text', role: 'text', employee_id: 'text', active: 'bool', last_login: 'text' },
+  sessions: { token_hash: 'text', user_id: 'text', expires_at: 'text' },
+  employees: {
+    emp_code: 'text', first_name: 'text', last_name: 'text', email: 'text', personal_email: 'text', phone: 'text', dob: 'text', gender: 'text', marital_status: 'text', blood_group: 'text', address: 'text', emergency_contact: 'json',
+    department_id: 'text', designation_id: 'text', location_id: 'text', manager_id: 'text', employment_type: 'text', work_mode: 'text',
+    date_of_joining: 'text', probation_end: 'text', confirmation_date: 'text', status: 'text', exit_date: 'text', notice_days: 'int',
+    pan: 'text', aadhaar_last4: 'text', uan: 'text', esic_no: 'text', bank: 'json', ctc_annual: 'real', salary_overrides: 'json', tax_regime: 'text', tax_declarations: 'json', photo: 'text',
+  },
+  salary_revisions: { employee_id: 'text', effective_from: 'text', ctc_annual: 'real', reason: 'text', by_user: 'text', kind: 'text', previous_ctc: 'real', designation_id: 'text', previous_designation_id: 'text', letter_id: 'text' },
+  candidates: { name: 'text', email: 'text', phone: 'text', designation_id: 'text', department_id: 'text', location_id: 'text', manager_id: 'text', offered_ctc: 'real', expected_doj: 'text', status: 'text', employee_id: 'text', notes: 'text', employment_type: 'text' },
+  onboarding_tasks: { employee_id: 'text', title: 'text', category: 'text', owner: 'text', due_date: 'text', done: 'bool', done_at: 'text', done_by: 'text', sort: 'int' },
+  documents: { employee_id: 'text', doc_type: 'text', name: 'text', mime: 'text', size: 'int', data: 'text', verified: 'bool', uploaded_by: 'text' },
+  assets: { employee_id: 'text', name: 'text', tag: 'text', issued_on: 'text', returned_on: 'text' },
+  holidays: { date: 'text', name: 'text', optional: 'bool' },
+  attendance: { employee_id: 'text', date: 'text', check_in: 'text', check_out: 'text', mode: 'text', in_lat: 'real', in_lng: 'real', in_accuracy: 'real', in_distance_m: 'int', out_lat: 'real', out_lng: 'real', worked_minutes: 'int', source: 'text', note: 'text', flags: 'json' },
+  regularizations: { employee_id: 'text', date: 'text', check_in: 'text', check_out: 'text', mode: 'text', reason: 'text', status: 'text', approver_id: 'text', decided_at: 'text', comment: 'text' },
+  leave_types: { code: 'text', name: 'text', annual_quota: 'real', accrual: 'text', carry_forward_max: 'real', encashable: 'bool', paid: 'bool', allow_half_day: 'bool', gender: 'text', active: 'bool', color: 'text' },
+  leave_adjustments: { employee_id: 'text', leave_type_id: 'text', year: 'int', days: 'real', reason: 'text', by_user: 'text' },
+  leave_requests: { employee_id: 'text', leave_type_id: 'text', from_date: 'text', to_date: 'text', half_day: 'text', days: 'real', reason: 'text', status: 'text', approver_id: 'text', decided_at: 'text', comment: 'text' },
+  payroll_runs: { month: 'text', status: 'text', totals: 'json', finalized_at: 'text', finalized_by: 'text' },
+  payslips: { run_id: 'text', employee_id: 'text', month: 'text', days_in_month: 'int', paid_days: 'real', lop_days: 'real', earnings: 'json', deductions: 'json', employer: 'json', adjustments: 'json', gross: 'real', total_deductions: 'real', net_pay: 'real', ctc_monthly: 'real', tax: 'json', snapshot: 'json', status: 'text' },
+  letter_templates: { type: 'text', name: 'text', title: 'text', body: 'text', active: 'bool' },
+  letters: { employee_id: 'text', candidate_id: 'text', type: 'text', title: 'text', ref_no: 'text', doc: 'json', issued_by: 'text', issued_on: 'text' },
+  exits: { employee_id: 'text', initiated_by: 'text', reason: 'text', reason_detail: 'text', resignation_date: 'text', notice_days: 'int', last_working_day: 'text', status: 'text', manager_comment: 'text', notice_waived: 'bool', checklist: 'json', interview: 'json', fnf: 'json', approved_by: 'text' },
+  notifications: { user_id: 'text', title: 'text', body: 'text', view: 'text', read: 'bool' },
+  audit_log: { user_id: 'text', action: 'text', entity: 'text', entity_id: 'text', detail: 'text' },
+};
+
+export const INDEXES = {
+  users: ['email', 'employee_id'], sessions: ['token_hash'], employees: ['status', 'manager_id'], attendance: ['employee_id', 'date'],
+  leave_requests: ['employee_id', 'status'], regularizations: ['employee_id', 'status'], payslips: ['run_id', 'employee_id'],
+  documents: ['employee_id'], onboarding_tasks: ['employee_id'], letters: ['employee_id'], exits: ['employee_id'], notifications: ['user_id'], leave_adjustments: ['employee_id'],
+  salary_revisions: ['employee_id'], assets: ['employee_id'],
+};
