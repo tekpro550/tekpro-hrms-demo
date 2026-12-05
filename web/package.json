@@ -1,4 +1,4 @@
 { "name": "@hrms/web", "version": "1.0.0", "type": "module", "private": true,
   "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
   "dependencies": { "@hrms/core": "1.0.0", "react": "18.3.1", "react-dom": "18.3.1" },
-  "devDependencies": { "vite": "5.4.11", "@vitejs/plugin-react": "4.3.4" } }
+  "devDependencies": { "vite": "7.3.8", "@vitejs/plugin-react": "4.7.0" } }
