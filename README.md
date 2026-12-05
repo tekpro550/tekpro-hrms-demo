@@ -1,16 +1,22 @@
-# Demo HRMS
+# Tekpro HRMS: attendance, leave and payroll software for Indian teams
 
-A product of **Tekkonnectpro IT Services**, sold under the brand **Tekpro**. Copyright (c) 2026 Tekkonnectpro IT Services. "Tekpro" is the brand name of Tekkonnectpro IT Services. All rights reserved.
+**[Try the live demo](https://tekpro550.github.io/tekpro-hrms-demo/)** with no install and no sign up. Pick Admin, HR, Manager or Employee.
 
-A complete HR system, from offer letter to exit. This is the first version, with made up demo people and data.
+A complete HR system, from offer letter to exit, built with React, Node.js and SQLite. It installs on phones and desktops as a PWA.
 
-## Live demo (no install)
+![Admin home screen](docs/admin.png)
 
-**Open https://tekpro550.github.io/tekpro-hrms-demo/ , pick a role (Admin, HR, Manager or Employee) and try it.** Everything is made up sample data kept only in your own browser, so you can click anything. It resets with "Reset demo data" under Change server.
+<img src="docs/employee.png" alt="Employee check in on a phone" width="320">
+
+**Interested in using this for your company?** For a commercial licence from Tekkonnectpro IT Services (Tekpro), email [connect@tekprocloud.com](mailto:connect@tekprocloud.com) or visit [www.tekprocloud.com](https://www.tekprocloud.com).
+
+A product of **Tekkonnectpro IT Services**, sold under the brand **Tekpro**. Copyright (c) 2026 Tekkonnectpro IT Services. All rights reserved. This version ships with made up demo people and data.
+
+Demo data is kept only in your own browser. Reset it with "Reset demo data" under Change server.
 
 ## Licence
 
-**Free for internal use only. Not for commercial use.** You may run, try and modify this copy for your own organisation's internal purposes. You may not sell it, host it for others, offer it as a service, or redistribute it. See [LICENSE](LICENSE). For a commercial licence, contact Tekkonnectpro IT Services.
+**Free for internal use only. Not for commercial use.** You may run, try and modify this copy for your own organisation's internal purposes. You may not sell it, host it for others, offer it as a service, or redistribute it. See [LICENSE](LICENSE). For a commercial licence, email [connect@tekprocloud.com](mailto:connect@tekprocloud.com) or visit [www.tekprocloud.com](https://www.tekprocloud.com).
 
 One backend, one web app that installs as a PWA, and one mobile codebase that builds the Android and iOS apps. Everything ships with demo data only. No real employee details are included.
 
@@ -18,7 +24,7 @@ One backend, one web app that installs as a PWA, and one mobile codebase that bu
 
 1. **Onboarding:** candidates, offer letters, accept or decline, mark as joined (creates the employee record, login and appointment letter), joining checklist and document uploads with HR verification.
 2. **Employee records:** personal, bank and tax details, an individual salary package for each person, revisions, probation confirmation or extension, assets, documents.
-3. **Attendance (fully work from home):** This demo company has no work from office, so every check in counts as work from home and needs no request or approval. Staff check in and check out from the phone with their location, and can ask for an attendance correction if they missed one. Managers see their direct reports on the home screen, split into who has checked in today and who has not, with anyone on leave listed separately. There is a monthly calendar, and a daily board for HR with a map link for each check in.
+3. **Attendance:** check in as Office, Work from home or Field, with location, and request corrections for missed entries. Managers see who has and has not checked in. Monthly calendar and a daily board for HR with map links.
 4. **Leave:** leave types and policies, balances, apply and approve, team calendar, holidays, year end carry forward, HR recording leave for an employee.
 5. **Payroll (India):** Basic, HRA, special allowance, PF, ESI, Professional Tax, TDS (new regime), monthly runs, adjustments, finalise, payslip PDFs, payroll register and bank transfer CSVs.
 6. **HR letters:** offer, appointment, confirmation, yearly increment, annual raise, promotion, salary certificate, experience and relieving letters as PDFs from editable templates. Employees can request letters.
@@ -48,7 +54,6 @@ PF, ESI, Professional Tax (Karnataka slabs) and TDS slabs are set as defaults in
 | `web` | React PWA (admin, HR, manager and employee portal in one app) |
 | `mobile` | Capacitor project that wraps the web app as the Android and iOS apps |
 | `android-shell` | Small native Android wrapper used to build the test APK without Android Studio |
-| `android-shell/build/demo-hrms-debug.apk` | Ready built Android test app |
 
 ## Try it in 2 minutes (demo mode, no server)
 
@@ -66,10 +71,9 @@ When the app is not connected to a server it starts in demo mode: tap a role on 
 Needs **Node.js 22.5 or newer** (it uses the built in `node:sqlite`).
 
 ```bash
-cd hrms
 npm install
 npm run build          # builds the web app into web/dist
-npm test               # 14 core tests
+npm test               # 18 core tests
 
 # First start with demo data:
 HRMS_DEMO=1 npm start
@@ -107,9 +111,9 @@ Then open `http://localhost:8080`. A web app served by the server connects to it
 
 ## Android app
 
-### Test APK (ready now)
+### Test APK (build it yourself)
 
-`android-shell/build/demo-hrms-debug.apk` is signed with a debug key, minimum Android 6.0, target Android 14.
+The build writes `android-shell/build/demo-hrms-debug.apk`, which is signed with a debug key, minimum Android 6.0, target Android 14.
 
 1. Copy the APK to the phone and open it.
 2. Allow **Install unknown apps** for your file manager when asked.
@@ -118,7 +122,7 @@ Then open `http://localhost:8080`. A web app served by the server connects to it
 To rebuild it after changes (needs Java 17 and the Android SDK build tools, no Gradle):
 
 ```bash
-cd hrms && npm run build && cd .. && bash hrms/android-shell/build.sh
+npm run build && bash android-shell/build.sh
 ```
 
 The debug key is only for testing. Do not use the debug APK for wide distribution.
@@ -126,7 +130,6 @@ The debug key is only for testing. Do not use the debug APK for wide distributio
 ### Play Store build (Capacitor)
 
 ```bash
-cd hrms
 VITE_HRMS_SERVER=https://hr.yourdomain npm run build
 cd mobile
 npm install
@@ -146,7 +149,6 @@ The iOS project is in `mobile/ios` (Swift Package Manager, no CocoaPods needed).
 Steps on the Mac:
 
 ```bash
-cd hrms
 npm install
 VITE_HRMS_SERVER=https://hr.yourdomain npm run build
 cd mobile
@@ -172,7 +174,7 @@ Location, camera and photo permission messages are already in `Info.plist`.
 
 ## What has and has not been tested
 
-1. 17 automated tests cover payroll, leave, attendance, letters, salary packages, roles and reporting, and exit logic.
+1. 18 automated tests cover payroll, leave, attendance, letters, salary packages, roles and reporting, and exit logic.
 2. An automated walk through opens every screen for each role and runs the main flows end to end (check in, leave, letters, payslips, onboarding, payroll, exit and settlement).
-3. The Android APK is built and its signature verified, but it has **not yet been tried on a real phone**. Please install it on one Android phone first.
+3. The Android APK has **not yet been tried on a real phone**. Please install it on one Android phone first.
 4. The iOS app has not been built, because that needs a Mac.
