@@ -4,6 +4,10 @@ A product of **Tekkonnectpro IT Services**, sold under the brand **Tekpro**. Cop
 
 A complete HR system, from offer letter to exit. This is the first version, with made up demo people and data.
 
+## Live demo (no install)
+
+**Open https://tekpro550.github.io/tekpro-hrms-demo/ , pick a role (Admin, HR, Manager or Employee) and try it.** Everything is made up sample data kept only in your own browser, so you can click anything. It resets with "Reset demo data" under Change server.
+
 ## Licence
 
 **Free for internal use only. Not for commercial use.** You may run, try and modify this copy for your own organisation's internal purposes. You may not sell it, host it for others, offer it as a service, or redistribute it. See [LICENSE](LICENSE). For a commercial licence, contact Tekkonnectpro IT Services.
