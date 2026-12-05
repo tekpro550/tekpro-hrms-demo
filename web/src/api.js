@@ -3,7 +3,7 @@ const LS = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* storage blocked */ } },
 };
-const DEMO_KEY = 'hrms.demo.v3'; // v2: fully work from home demo data
+const DEMO_KEY = 'hrms.demo.v4'; // v4: office, work from home and field check in
 let conn = null;      // { mode: 'server' | 'demo', url }
 let token = LS.get('hrms.token');
 let demoApi = null;

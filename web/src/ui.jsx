@@ -55,7 +55,7 @@ const STATUS = {
   pending: 'b-warn', submitted: 'b-warn', draft: 'b-warn', probation: 'b-warn', notice: 'b-warn', clearance: 'b-warn', offer_sent: 'b-info', offer_draft: '', onboarding: 'b-info',
   rejected: 'b-bad', absent: 'b-bad', declined: 'b-bad', exited: '', cancelled: '', withdrawn: '', wfh: 'b-wfh', field: 'b-info', leave: 'b-info', not_in: 'b-warn',
 };
-const LABEL = { wfh: 'WFH', offer_draft: 'Offer draft', offer_sent: 'Offer sent', not_in: 'Not in yet', half_day: 'Half day', finalized: 'Finalised', clearance: 'Clearance' };
+const LABEL = { office: 'Office', field: 'Field', wfh: 'WFH', offer_draft: 'Offer draft', offer_sent: 'Offer sent', not_in: 'Not in yet', half_day: 'Half day', finalized: 'Finalised', clearance: 'Clearance' };
 export const Badge = ({ s, children }) => <span className={'badge ' + (STATUS[s] || '')}>{children || LABEL[s] || (s ? s[0].toUpperCase() + s.slice(1).replace(/_/g, ' ') : '')}</span>;
 
 export function Modal({ title, onClose, children, footer, wide }) {

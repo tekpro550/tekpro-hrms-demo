@@ -11,7 +11,7 @@ export function MonthCalendar({ employeeId, today }) {
   const [month, setMonth] = useState(today.slice(0, 7));
   const { data } = useApi('/attendance/month', { month, employee_id: employeeId });
   const first = month + '-01'; const pad = (new Date(first + 'T00:00:00Z').getUTCDay() + 6) % 7;
-  const label = (d) => ({ present: 'WFH', wfh: 'WFH', leave: d.leave?.code, half_leave: `½ ${d.leave?.code}`, half_day: 'Half day', absent: 'Absent', holiday: d.label, weekoff: '', na: '', upcoming: '', pending: '' }[d.status]);
+  const label = (d) => ({ present: d.mode === 'office' ? 'Office' : d.mode === 'field' ? 'Field' : 'WFH', wfh: d.mode === 'office' ? 'Office' : d.mode === 'field' ? 'Field' : 'WFH', leave: d.leave?.code, half_leave: `½ ${d.leave?.code}`, half_day: 'Half day', absent: 'Absent', holiday: d.label, weekoff: '', na: '', upcoming: '', pending: '' }[d.status]);
   return <Card title={monthLabel(month)} actions={<div className="row"><Btn size="sm" onClick={() => setMonth(addMonth(month, -1))}>Previous</Btn><Btn size="sm" disabled={month >= today.slice(0, 7)} onClick={() => setMonth(addMonth(month, 1))}>Next</Btn></div>}>
     {!data ? <Loading /> : <>
       <div className="cal">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <div key={d} className="dow">{d}</div>)}

@@ -4,6 +4,8 @@ export const DEFAULT_POLICY = {
   work_week: [1, 2, 3, 4, 5],          // 0 Sunday ... 6 Saturday
   shift_start: '09:30', shift_end: '18:30', grace_minutes: 15,
   full_day_minutes: 480, half_day_minutes: 240,
+  work_mode: 'wfh_only',                // 'wfh_only': every check in is work from home; 'office_and_wfh': the person picks Office, Work from home or Field when checking in
+  allow_field: true,                    // with office_and_wfh: allow field work as a third choice
   require_location: true,               // capture GPS on check in from the mobile app (every check in is work from home)
   notice_days: 30, probation_months: 6,
   absent_as_lop: true,                  // a working day with no attendance and no leave counts as loss of pay

@@ -16,6 +16,7 @@ export async function seedDemo(S, { today } = {}) {
   const t = today || dateInTz(new Date(), TZ_DEFAULT);
   await bootstrap(S, { companyName: 'Sample Company Pvt Ltd', city: 'Bengaluru', state: 'Karnataka' });
   S.update('company', 'company', { legal_name: 'Sample Company Pvt Ltd', address: 'Sample address (update in Settings)', pincode: '560001', email: 'hr@sample.demo', website: 'example.com', signatory_name: 'Meera Iyer', signatory_title: 'HR Manager' });
+  S.update('company', 'company', { policy: { ...(S.get('company', 'company').policy || {}), work_mode: 'office_and_wfh', allow_field: true } }); // the demo company works from office, from home or in the field
   const rnd = seededRandom(20261128);
   const pickR = (arr) => arr[Math.floor(rnd() * arr.length)];
   const dept = Object.fromEntries(['Engineering', 'Cloud Operations', 'Sales', 'Finance', 'HR and Admin'].map((n) => [n, S.insert('departments', { name: n }).id]));
@@ -104,7 +105,7 @@ export async function seedDemo(S, { today } = {}) {
       if (d < e.date_of_joining || (e.exit_date && d > e.exit_date) || !working(d) || onLeave[n]?.has(d)) continue;
       if (d === t && (['Priya', 'Rahul', 'Meera'].includes(n) || nowHour < 10)) continue;
       if (d !== t && rnd() < 0.012 && !['Priya'].includes(n)) continue; // occasional absence
-      const mode = 'wfh'; // Everyone works fully from home
+      const mode = (() => { const x = rnd(); return x < 0.45 ? 'office' : x < 0.88 ? 'wfh' : 'field'; })(); // a mix of the three ways to check in
       const inMin = 9 * 60 + 5 + Math.floor(rnd() * 55); const half = rnd() < 0.02; const dur = half ? 270 : 500 + Math.floor(rnd() * 70);
       const hh = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
       const ci = localToIso(d, hh(inMin)); const co = d === t ? null : localToIso(d, hh(Math.min(inMin + dur, 23 * 60)));

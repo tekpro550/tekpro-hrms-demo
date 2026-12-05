@@ -26,7 +26,7 @@ export default function Home() {
       {data.team && <Card title={isHR ? "Today across the company" : "Your team today"} actions={<Btn size="sm" onClick={() => go(isHR ? 'board' : 'team')}>Details</Btn>}>
         <div className="grid g4">
           <div className="stat"><b>{data.team.counts.total}</b><span>People</span></div>
-          <div className="stat"><b style={{ color: 'var(--wfh)' }}>{data.team.counts.wfh || 0}</b><span>Checked in from home</span></div>
+          <div className="stat"><b style={{ color: 'var(--wfh)' }}>{data.team.counts.wfh || 0}</b><span>Checked in</span></div>
           <div className="stat"><b>{data.team.counts.leave}</b><span>On leave</span></div>
           <div className="stat"><b style={{ color: data.team.counts.not_in ? 'var(--warn)' : undefined }}>{data.team.counts.not_in}</b><span>{data.team.working_day ? 'Not checked in' : 'Holiday or weekly off'}</span></div>
         </div>

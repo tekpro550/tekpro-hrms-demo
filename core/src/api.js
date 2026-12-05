@@ -504,8 +504,10 @@ export function createApi(S, opts = {}) {
   route('POST', '/attendance/check-in', (ctx, { body }) => {
     need(ctx.emp, 'No employee profile linked to this login'); const e = ctx.emp, P = policy(), t = today();
     need(!S.find('attendance', { employee_id: e.id, date: t }), 'You have already checked in today');
-    // Everyone works fully from home: every check in is work from home and needs no approval.
-    const mode = 'wfh';
+    // Fully work from home: every check in is work from home. Office and work from home: the person picks Office, Work from home or Field.
+    const hybrid = P.work_mode === 'office_and_wfh';
+    const mode = !hybrid ? 'wfh' : (['office', 'wfh', 'field'].includes(body.mode) ? body.mode : 'office');
+    if (mode === 'field') need(P.allow_field !== false, 'Field check in is turned off for your company');
     const hasLoc = Number.isFinite(Number(body.lat)) && Number.isFinite(Number(body.lng)) && body.lat !== null && body.lat !== '';
     if (P.require_location && body.source === 'app') need(hasLoc, 'Turn on location to check in');
     const flags = {}; const dist = null;

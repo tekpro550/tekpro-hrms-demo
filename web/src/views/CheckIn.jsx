@@ -8,7 +8,7 @@ const standalone = () => isNative() || window.matchMedia?.('(display-mode: stand
 export default function CheckInCard({ onChange }) {
   const { refresh } = useApp();
   const { data, reload, error } = useApi('/attendance/today');
-  const [now, setNow] = useState(new Date()); const [note, setNote] = useState(''); const [locMsg, setLocMsg] = useState('');
+  const [now, setNow] = useState(new Date()); const [note, setNote] = useState(''); const [mode, setMode] = useState('office'); const [locMsg, setLocMsg] = useState('');
   const [run, busy] = useAction();
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
   if (error) return <section className="card checkin"><div>{error}</div></section>;
@@ -18,7 +18,7 @@ export default function CheckInCard({ onChange }) {
     setLocMsg('Getting your location…');
     const loc = P.require_location ? await getLocation() : {};
     setLocMsg(loc.error ? loc.error : loc.lat ? `Location captured (accuracy about ${loc.accuracy} m)` : '');
-    const body = { mode: 'wfh', note, lat: loc.lat ?? null, lng: loc.lng ?? null, accuracy: loc.accuracy ?? null, source: standalone() ? 'app' : 'web' };
+    const body = { mode: P.work_mode === 'office_and_wfh' ? mode : 'wfh', note, lat: loc.lat ?? null, lng: loc.lng ?? null, accuracy: loc.accuracy ?? null, source: standalone() ? 'app' : 'web' };
     const r = await run(() => api.post(kind === 'in' ? '/attendance/check-in' : '/attendance/check-out', body), kind === 'in' ? 'Checked in. Have a good day!' : 'Checked out. See you tomorrow!');
     if (r) { await reload(); refresh(); onChange?.(); }
   };
@@ -28,13 +28,16 @@ export default function CheckInCard({ onChange }) {
     <div className="row" style={{ alignItems: 'flex-start' }}>
       <div><div className="clock">{timeStr}</div><div className="muted">{now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' })}</div></div>
       <span className="sp" />
-      {rec && <Badge s="wfh">Work from home</Badge>}
+      {rec && <Badge s={rec.mode || 'wfh'}>{({ office: 'Office', field: 'Field' })[rec.mode] || 'Work from home'}</Badge>}
     </div>
     <div style={{ marginTop: 16 }}>
       {data.holiday && !rec && <p>Today is a holiday: {data.holiday}. You can still check in if you are working.</p>}
       {data.on_leave && !rec && <p>You are on leave today.</p>}
       {!rec && <div className="stack">
-        <div className="small muted">You are checking in for work from home. No approval needed.</div>
+        {P.work_mode === 'office_and_wfh'
+          ? <><div className="small muted">Where are you working today?</div>
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>{[['office', 'Office'], ['wfh', 'Work from home'], ...(P.allow_field !== false ? [['field', 'Field']] : [])].map(([k, l]) => <button key={k} type="button" className={mode === k ? 'btn primary' : 'btn'} aria-pressed={mode === k} onClick={() => setMode(k)} style={mode === k ? undefined : { background: 'rgba(255,255,255,.14)', color: '#fff', border: '1px solid rgba(255,255,255,.4)' }}>{l}</button>)}</div></>
+          : <div className="small muted">You are checking in for work from home. No approval needed.</div>}
         {<Text rows={2} placeholder="What are you working on today? (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ background: 'rgba(255,255,255,.95)', color: '#0f1f33' }} />}
         <div><Btn kind="primary" size="big" icon="pin" disabled={busy} onClick={() => act('in')}>{busy ? 'Checking in…' : 'Check in'}</Btn></div>
       </div>}

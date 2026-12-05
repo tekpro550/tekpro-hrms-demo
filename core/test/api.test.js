@@ -27,16 +27,23 @@ test('employee cannot see salary of others', async () => {
   const r = await call('emp', 'GET', `/employees/${other.id}`); assert.equal(r.status, 403);
   const dir = await call('emp', 'GET', '/directory'); assert.ok(dir.body.length > 5); assert.equal(dir.body[0].ctc_annual, undefined);
 });
-test('every check in is work from home with no approval, then check out', async () => {
+test('the person picks office, work from home or field, with no approval, then checks out', async () => {
   const r = await call('emp', 'POST', '/attendance/check-in', { mode: 'office', lat: 12.93, lng: 77.62, source: 'app' }); assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.equal(r.body.mode, 'wfh'); assert.ok(!r.body.flags.wfh_pending);
+  assert.equal(r.body.mode, 'office'); assert.ok(!r.body.flags.wfh_pending);
   const again = await call('emp', 'POST', '/attendance/check-in', {}); assert.equal(again.status, 400);
   const o = await call('emp', 'POST', '/attendance/check-out', {}); assert.equal(o.status, 200);
   const a = await call('mgr', 'GET', '/approvals'); assert.ok(!a.body.some((x) => x.kind === 'wfh'));
   const w = await call('emp', 'POST', '/wfh', { from_date: '2026-12-01' }); assert.equal(w.status, 404);
 });
+test('the other two choices, and fully work from home when the company says so', async () => {
+  const setMode = (m) => S.update('company', 'company', { policy: { ...(S.get('company', 'company').policy || {}), work_mode: m } });
+  const wfh = await call('hr', 'POST', '/attendance/check-in', { mode: 'wfh', lat: 12.9, lng: 77.6, source: 'app' }); assert.equal(wfh.status, 200); assert.equal(wfh.body.mode, 'wfh'); S.remove('attendance', wfh.body.id);
+  const field = await call('hr', 'POST', '/attendance/check-in', { mode: 'field', lat: 12.9, lng: 77.6, source: 'app' }); assert.equal(field.status, 200); assert.equal(field.body.mode, 'field'); S.remove('attendance', field.body.id);
+  setMode('wfh_only'); const only = await call('hr', 'POST', '/attendance/check-in', { mode: 'office', lat: 12.9, lng: 77.6, source: 'app' }); assert.equal(only.status, 200); assert.equal(only.body.mode, 'wfh', 'the choice is ignored when everyone works from home'); S.remove('attendance', only.body.id);
+  setMode('office_and_wfh');
+});
 test('check in from anywhere is accepted, location still needed in the app', async () => {
-  const far = await call('mgr', 'POST', '/attendance/check-in', { lat: 13.2, lng: 77.7, source: 'app' }); assert.equal(far.status, 200, JSON.stringify(far.body)); assert.equal(far.body.mode, 'wfh');
+  const far = await call('mgr', 'POST', '/attendance/check-in', { lat: 13.2, lng: 77.7, source: 'app' }); assert.equal(far.status, 200, JSON.stringify(far.body)); assert.equal(far.body.mode, 'office');
   const day = await call('hr', 'GET', '/attendance/daily'); assert.ok(day.body.rows.every((x) => x.status !== 'office' && x.status !== 'field'));
   const noLoc = await call('hr', 'POST', '/attendance/check-in', { source: 'app' }); assert.equal(noLoc.status, 400); assert.match(noLoc.body.error, /location/);
 });
